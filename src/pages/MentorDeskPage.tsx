@@ -11,7 +11,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { CategoryBadge } from '../components/ui/CategoryBadge';
-import { LusionCard } from '../components/ui/LusionCard';
+import { AnimationCard } from '../components/ui/AnimationCard';
 import { MemberAvatar } from '../components/ui/MemberAvatar';
 import { useSkillSwap } from '../context/SkillSwapContext';
 import {
@@ -144,7 +144,7 @@ export const MentorDeskPage: React.FC = () => {
       <div className="mt-8 grid gap-8 lg:grid-cols-12">
         {/* CREATE OFFER FORM */}
         <section className="lg:col-span-5">
-          <LusionCard index={0} hoverable={false} className="p-6">
+          <AnimationCard index={0} hoverable={false} className="p-6">
             <form onSubmit={handleCreateOffer} noValidate>
               <h2 className="font-display text-lg font-bold text-[#141519] dark:text-white">
                 Create Skill Offer
@@ -391,12 +391,12 @@ export const MentorDeskPage: React.FC = () => {
                 </button>
               </div>
             </form>
-          </LusionCard>
+          </AnimationCard>
         </section>
 
         {/* MENTOR BOOKINGS & OFFERS */}
         <div className="space-y-6 lg:col-span-7">
-          <LusionCard index={1} hoverable={false} className="p-6">
+          <AnimationCard index={1} hoverable={false} className="p-6">
             <h2 className="font-display text-lg font-bold text-[#141519] dark:text-white">
               Bookings Received ({mentorBookings.length})
             </h2>
@@ -515,9 +515,9 @@ export const MentorDeskPage: React.FC = () => {
                 })}
               </div>
             )}
-          </LusionCard>
+          </AnimationCard>
 
-          <LusionCard index={2} hoverable={false} className="p-6">
+          <AnimationCard index={2} hoverable={false} className="p-6">
             <h2 className="font-display text-lg font-bold text-[#141519] dark:text-white">
               Your Published Offers ({myOffers.length})
             </h2>
@@ -558,7 +558,7 @@ export const MentorDeskPage: React.FC = () => {
                 })}
               </div>
             )}
-          </LusionCard>
+          </AnimationCard>
         </div>
       </div>
     </div>

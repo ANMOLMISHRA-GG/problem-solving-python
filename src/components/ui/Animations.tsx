@@ -9,9 +9,9 @@ import {
 } from 'framer-motion';
 
 /**
- * Top hairline scroll-progress indicator inspired by Lusion.co.
+ * Top hairline scroll-progress animation indicator.
  */
-export const LusionScrollProgress: React.FC = () => {
+export const ScrollProgressAnimation: React.FC = () => {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 220,
@@ -29,9 +29,9 @@ export const LusionScrollProgress: React.FC = () => {
 };
 
 /**
- * Smooth spring-lagged desktop cursor ring that subtly reacts over interactive targets.
+ * Smooth spring-lagged desktop cursor animation ring that reacts over interactive targets.
  */
-export const LusionCursor: React.FC = () => {
+export const CursorAnimation: React.FC = () => {
   const [enabled, setEnabled] = useState(false);
   const [isHoveringInteractive, setIsHoveringInteractive] = useState(false);
 
@@ -90,16 +90,16 @@ export const LusionCursor: React.FC = () => {
   );
 };
 
-interface LusionSplitTextProps {
+interface SplitTextAnimationProps {
   text: string;
   className?: string;
   delay?: number;
 }
 
 /**
- * Masked word-by-word upward reveal characteristic of Lusion typography transitions.
+ * Masked word-by-word upward text reveal animation.
  */
-export const LusionSplitText: React.FC<LusionSplitTextProps> = ({
+export const SplitTextAnimation: React.FC<SplitTextAnimationProps> = ({
   text,
   className = '',
   delay = 0,
@@ -129,9 +129,9 @@ export const LusionSplitText: React.FC<LusionSplitTextProps> = ({
 };
 
 /**
- * Continuous seamless kinetic marquee band.
+ * Continuous seamless horizontal marquee animation band.
  */
-export const LusionMarquee: React.FC<{ items: string[] }> = ({ items }) => {
+export const MarqueeAnimation: React.FC<{ items: string[] }> = ({ items }) => {
   const repeated = [...items, ...items];
   return (
     <div className="overflow-hidden border-y border-[#e6e3dc] bg-white py-3.5 dark:border-zinc-800 dark:bg-[#141418]">
@@ -175,7 +175,7 @@ export const AnimatedCounter: React.FC<{ value: number }> = ({ value }) => {
 };
 
 /**
- * Magnetic hover wrapper for primary CTA buttons.
+ * Magnetic hover animation wrapper for primary CTA buttons.
  */
 export const MagneticWrap: React.FC<{
   children: React.ReactNode;

@@ -9,7 +9,7 @@ import {
   TrendingUp,
   Wallet,
 } from 'lucide-react';
-import { LusionCard } from '../components/ui/LusionCard';
+import { AnimationCard } from '../components/ui/AnimationCard';
 import { MemberAvatar } from '../components/ui/MemberAvatar';
 import { useSkillSwap } from '../context/SkillSwapContext';
 import { exportLedgerToCsv } from '../services/skillSwapService';
@@ -66,7 +66,7 @@ export const WalletPage: React.FC = () => {
 
       {/* Summary Cards */}
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <LusionCard index={0} className="!bg-[#141519] p-5 text-white dark:!bg-zinc-900">
+        <AnimationCard index={0} className="!bg-[#141519] p-5 text-white dark:!bg-zinc-900">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold tracking-wider text-zinc-300 uppercase">
               Balance
@@ -81,9 +81,9 @@ export const WalletPage: React.FC = () => {
             {currentWallet.balance - currentWallet.initialCredits >= 0 ? '+' : ''}
             {currentWallet.balance - currentWallet.initialCredits} net
           </p>
-        </LusionCard>
+        </AnimationCard>
 
-        <LusionCard index={1} className="p-5">
+        <AnimationCard index={1} className="p-5">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold tracking-wider text-[#575b66] uppercase">
               Earned
@@ -94,9 +94,9 @@ export const WalletPage: React.FC = () => {
             +{currentWallet.totalEarned}
           </p>
           <p className="mt-2 text-xs text-[#575b66] dark:text-zinc-400">From completed mentoring</p>
-        </LusionCard>
+        </AnimationCard>
 
-        <LusionCard index={2} className="p-5">
+        <AnimationCard index={2} className="p-5">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold tracking-wider text-[#575b66] uppercase">
               Spent
@@ -107,9 +107,9 @@ export const WalletPage: React.FC = () => {
             -{currentWallet.totalSpent}
           </p>
           <p className="mt-2 text-xs text-[#575b66] dark:text-zinc-400">Across booked sessions</p>
-        </LusionCard>
+        </AnimationCard>
 
-        <LusionCard index={3} className="p-5">
+        <AnimationCard index={3} className="p-5">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold tracking-wider text-[#575b66] uppercase">
               Refunded
@@ -120,11 +120,11 @@ export const WalletPage: React.FC = () => {
             +{currentWallet.totalRefunded}
           </p>
           <p className="mt-2 text-xs text-[#575b66] dark:text-zinc-400">2-hour policy refunds</p>
-        </LusionCard>
+        </AnimationCard>
       </div>
 
       {/* Member & Reconciliation */}
-      <LusionCard index={4} hoverable={false} className="mt-6 p-4 sm:p-5">
+      <AnimationCard index={4} hoverable={false} className="mt-6 p-4 sm:p-5">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div className="flex items-center gap-3">
             <MemberAvatar member={currentMember} size="md" />
@@ -141,10 +141,10 @@ export const WalletPage: React.FC = () => {
             {currentWallet.balance - currentWallet.initialCredits}) = {currentWallet.balance} cr
           </div>
         </div>
-      </LusionCard>
+      </AnimationCard>
 
       {/* Transaction Ledger */}
-      <LusionCard index={5} hoverable={false} className="mt-6">
+      <AnimationCard index={5} hoverable={false} className="mt-6">
         <div className="flex flex-col justify-between gap-3 border-b border-[#ece9e2] p-5 sm:flex-row sm:items-center dark:border-zinc-800">
           <h2 className="font-display text-base font-bold text-[#141519] dark:text-white">
             Transaction Ledger ({filteredTransactions.length})
@@ -278,7 +278,7 @@ export const WalletPage: React.FC = () => {
             </div>
           </>
         )}
-      </LusionCard>
+      </AnimationCard>
     </div>
   );
 };

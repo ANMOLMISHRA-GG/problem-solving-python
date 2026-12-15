@@ -3,7 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import { AnimatePresence, motion } from 'framer-motion';
 import { Footer } from './components/layout/Footer';
 import { Navbar } from './components/layout/Navbar';
-import { LusionCursor, LusionScrollProgress } from './components/ui/LusionEffects';
+import { CursorAnimation, ScrollProgressAnimation } from './components/ui/Animations';
 import { ToastContainer } from './components/ui/ToastContainer';
 import { SkillSwapProvider } from './context/SkillSwapContext';
 import { LandingPage } from './pages/LandingPage';
@@ -43,8 +43,8 @@ export const App: React.FC = () => {
     <SkillSwapProvider>
       <BrowserRouter>
         <div className="flex min-h-screen flex-col bg-[#f6f5f2] text-[#141519] transition-colors dark:bg-[#0b0b0e] dark:text-zinc-100">
-          <LusionScrollProgress />
-          <LusionCursor />
+          <ScrollProgressAnimation />
+          <CursorAnimation />
           <Navbar />
           <AnimatedRoutes />
           <Footer />

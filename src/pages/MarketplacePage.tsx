@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { BookingModal } from '../components/booking/BookingModal';
 import { OfferCard } from '../components/marketplace/OfferCard';
-import { LusionCard } from '../components/ui/LusionCard';
+import { AnimationCard } from '../components/ui/AnimationCard';
 import { MemberAvatar } from '../components/ui/MemberAvatar';
 import { useSkillSwap } from '../context/SkillSwapContext';
 import {
@@ -300,7 +300,7 @@ export const MarketplacePage: React.FC = () => {
       )}
 
       {/* Top Mentors */}
-      <LusionCard index={0} hoverable={false} className="mt-10 p-5">
+      <AnimationCard index={0} hoverable={false} className="mt-10 p-5">
         <div className="flex items-center gap-2">
           <Trophy className="h-4 w-4 text-[#881337] dark:text-rose-400" />
           <h2 className="font-display text-sm font-bold text-[#141519] dark:text-white">
@@ -332,7 +332,7 @@ export const MarketplacePage: React.FC = () => {
             </div>
           ))}
         </div>
-      </LusionCard>
+      </AnimationCard>
 
       <BookingModal offer={selectedOffer} onClose={() => setSelectedOffer(null)} />
     </div>

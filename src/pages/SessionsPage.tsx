@@ -13,7 +13,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { ConfirmModal } from '../components/ui/ConfirmModal';
-import { LusionCard } from '../components/ui/LusionCard';
+import { AnimationCard } from '../components/ui/AnimationCard';
 import { MemberAvatar } from '../components/ui/MemberAvatar';
 import { useSkillSwap } from '../context/SkillSwapContext';
 import { calculateRefund } from '../services/skillSwapService';
@@ -170,7 +170,7 @@ export const SessionsPage: React.FC = () => {
       {viewMode === 'calendar' ? (
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-7">
           {calendarDays.map((day, idx) => (
-            <LusionCard key={day.key} index={idx} hoverable={false} className="min-h-[180px] p-3.5">
+            <AnimationCard key={day.key} index={idx} hoverable={false} className="min-h-[180px] p-3.5">
               <div className="border-b border-[#ece9e2] pb-2 dark:border-zinc-800">
                 <p className="font-display text-xs font-bold text-[#141519] dark:text-white">
                   {day.label}
@@ -202,7 +202,7 @@ export const SessionsPage: React.FC = () => {
                   })
                 )}
               </div>
-            </LusionCard>
+            </AnimationCard>
           ))}
         </div>
       ) : (
@@ -255,7 +255,7 @@ export const SessionsPage: React.FC = () => {
                 const isRatingOpen = ratingBookingId === booking.id;
 
                 return (
-                  <LusionCard key={booking.id} index={idx} className="p-5">
+                  <AnimationCard key={booking.id} index={idx} className="p-5">
                     <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
                       <div className="space-y-2">
                         <div className="flex flex-wrap items-center gap-2">
@@ -432,7 +432,7 @@ export const SessionsPage: React.FC = () => {
                         </div>
                       </div>
                     )}
-                  </LusionCard>
+                  </AnimationCard>
                 );
               })}
             </div>

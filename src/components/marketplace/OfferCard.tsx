@@ -4,7 +4,7 @@ import { useSkillSwap } from '../../context/SkillSwapContext';
 import { calculateOfferRating, getOpenSlotsCount } from '../../services/skillSwapService';
 import type { SkillOffer } from '../../types/skillswap';
 import { CategoryBadge } from '../ui/CategoryBadge';
-import { LusionCard } from '../ui/LusionCard';
+import { AnimationCard } from '../ui/AnimationCard';
 import { MemberAvatar } from '../ui/MemberAvatar';
 
 interface OfferCardProps {
@@ -29,7 +29,7 @@ export const OfferCard: React.FC<OfferCardProps> = ({
   const isFeatured = variant === 'featured';
 
   return (
-    <LusionCard
+    <AnimationCard
       index={index}
       hoverable={!isFullyBooked}
       tiltStrength={isFeatured ? 4 : 5}
@@ -162,6 +162,6 @@ export const OfferCard: React.FC<OfferCardProps> = ({
           </div>
         </div>
       </article>
-    </LusionCard>
+    </AnimationCard>
   );
 };

@@ -7,7 +7,7 @@ import {
   useTransform,
 } from 'framer-motion';
 
-interface LusionCardProps {
+interface AnimationCardProps {
   children: React.ReactNode;
   className?: string;
   index?: number;
@@ -16,10 +16,10 @@ interface LusionCardProps {
 }
 
 /**
- * Editorial card container with Lusion-inspired 3D perspective tilt,
- * cursor-tracked radial spotlight sheen, and quint-out entrance animation.
+ * Editorial card container with 3D perspective tilt,
+ * cursor-tracked radial spotlight sheen, and smooth entrance animation.
  */
-export const LusionCard: React.FC<LusionCardProps> = ({
+export const AnimationCard: React.FC<AnimationCardProps> = ({
   children,
   className = '',
   index = 0,

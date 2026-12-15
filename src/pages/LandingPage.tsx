@@ -14,13 +14,13 @@ import {
 } from 'lucide-react';
 import { BookingModal } from '../components/booking/BookingModal';
 import { OfferCard } from '../components/marketplace/OfferCard';
-import { LusionCard } from '../components/ui/LusionCard';
+import { AnimationCard } from '../components/ui/AnimationCard';
 import {
   AnimatedCounter,
-  LusionMarquee,
-  LusionSplitText,
   MagneticWrap,
-} from '../components/ui/LusionEffects';
+  MarqueeAnimation,
+  SplitTextAnimation,
+} from '../components/ui/Animations';
 import { MemberAvatar } from '../components/ui/MemberAvatar';
 import { STUDENT_NAME, STUDENT_ROLL_NUMBER } from '../config/appConfig';
 import { useSkillSwap } from '../context/SkillSwapContext';
@@ -110,7 +110,7 @@ export const LandingPage: React.FC = () => {
             </motion.div>
 
             <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-[#141519] sm:text-5xl lg:text-[3.5rem] dark:text-white">
-              <LusionSplitText text="Your Skills Are Someone Else's" delay={0.05} />{' '}
+              <SplitTextAnimation text="Your Skills Are Someone Else's" delay={0.05} />{' '}
               <span className="inline-block overflow-hidden align-bottom">
                 <motion.span
                   initial={{ y: '110%', opacity: 0 }}
@@ -335,8 +335,8 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* LUSION KINETIC MARQUEE */}
-      <LusionMarquee
+      {/* KINETIC MARQUEE */}
+      <MarqueeAnimation
         items={[
           'Teach One Hour · Learn One Hour',
           'Keep Every Credit Honest',
@@ -410,7 +410,7 @@ export const LandingPage: React.FC = () => {
       {/* HOW IT WORKS & TOP MENTORS */}
       <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-12">
-          <LusionCard index={0} hoverable={false} className="p-6 sm:p-7 lg:col-span-7">
+          <AnimationCard index={0} hoverable={false} className="p-6 sm:p-7 lg:col-span-7">
             <h2 className="font-display text-lg font-bold text-[#141519] dark:text-white">
               How SkillSwap Works
             </h2>
@@ -435,9 +435,9 @@ export const LandingPage: React.FC = () => {
                 </div>
               ))}
             </div>
-          </LusionCard>
+          </AnimationCard>
 
-          <LusionCard index={1} hoverable={false} className="p-6 sm:p-7 lg:col-span-5">
+          <AnimationCard index={1} hoverable={false} className="p-6 sm:p-7 lg:col-span-5">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-lg font-bold text-[#141519] dark:text-white">
                 Top Mentors
@@ -476,7 +476,7 @@ export const LandingPage: React.FC = () => {
                 </div>
               ))}
             </div>
-          </LusionCard>
+          </AnimationCard>
         </div>
       </section>
 
