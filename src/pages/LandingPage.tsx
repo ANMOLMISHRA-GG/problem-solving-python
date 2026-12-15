@@ -367,34 +367,39 @@ export const LandingPage: React.FC = () => {
         </div>
 
         <div className="mt-5 flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => setPreviewCategory('All')}
-            className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
-              previewCategory === 'All'
-                ? 'bg-[#141519] text-white dark:bg-white dark:text-[#141519]'
-                : 'border border-[#e6e3dc] bg-white text-[#575b66] hover:text-[#141519] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300'
-            }`}
-          >
-            All
-          </button>
-          {SKILL_CATEGORIES.map((category) => (
-            <button
-              key={category}
-              type="button"
-              onClick={() => setPreviewCategory(category)}
-              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
-                previewCategory === category
-                  ? 'bg-[#141519] text-white dark:bg-white dark:text-[#141519]'
-                  : 'border border-[#e6e3dc] bg-white text-[#575b66] hover:text-[#141519] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300'
-              }`}
-            >
-              {category}
-            </button>
-          ))}
+          {(['All', ...SKILL_CATEGORIES] as const).map((category) => {
+            const active = previewCategory === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                onClick={() => setPreviewCategory(category)}
+                className={`relative rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+                  active
+                    ? 'text-white dark:text-[#141519]'
+                    : 'border border-[#e6e3dc] bg-white text-[#575b66] hover:text-[#141519] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300'
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="landing-category-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-[#141519] dark:bg-white"
+                  />
+                )}
+                <span className="relative z-10">{category}</span>
+              </button>
+            );
+          })}
         </div>
 
-        <div className="mt-7 grid gap-6 md:grid-cols-2">
+        <motion.div
+          key={previewCategory}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-7 grid gap-6 md:grid-cols-2"
+        >
           {featuredOffers.map((offer, idx) => (
             <OfferCard
               key={offer.id}
@@ -404,7 +409,7 @@ export const LandingPage: React.FC = () => {
               onSelect={(o) => setSelectedOffer(o)}
             />
           ))}
-        </div>
+        </motion.div>
       </section>
 
       {/* HOW IT WORKS & TOP MENTORS */}

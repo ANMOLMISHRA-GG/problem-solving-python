@@ -141,7 +141,7 @@ export const OfferCard: React.FC<OfferCardProps> = ({
                 }`}
               >
                 <Lock className="h-3 w-3" />
-                Full
+                Fully Booked
               </button>
             ) : (
               <button

@@ -144,6 +144,25 @@ describe('SkillSwap Centralized Business Logic', () => {
     );
     expect(b2.ok).toBe(false);
     expect(b2.code).toBe('TIME_OVERLAP');
+
+    // Also verify seeded OFF-06-S1 and OFF-05-S2 overlap directly for default member Aarav
+    const aaravFirst = createBooking(
+      createSeedData(fixedNow),
+      'mem-aarav',
+      'OFF-06',
+      'OFF-06-S1',
+      fixedNow
+    );
+    expect(aaravFirst.ok).toBe(true);
+    const aaravOverlap = createBooking(
+      aaravFirst.state,
+      'mem-aarav',
+      'OFF-05',
+      'OFF-05-S2',
+      fixedNow
+    );
+    expect(aaravOverlap.ok).toBe(false);
+    expect(aaravOverlap.code).toBe('TIME_OVERLAP');
   });
 
   it('applies 2-hour cancellation refund rule (100% >= 2h, 50% rounded down < 2h) and reopens slot', () => {

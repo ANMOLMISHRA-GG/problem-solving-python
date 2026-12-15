@@ -191,7 +191,7 @@ export function createSeedData(nowMs: number = Date.now()): SkillSwapState {
       createdAt: isoOffset(anchor, -4 * DAY_MS),
       slots: [
         makeSlot('OFF-05', 1, anchor + 14 * HOUR_MS, 60),
-        makeSlot('OFF-05', 2, anchor + 2 * DAY_MS + 7 * HOUR_MS, 60),
+        makeSlot('OFF-05', 2, anchor + 1 * DAY_MS + 3 * HOUR_MS, 60), // Intentional overlap with OFF-06 S1 for demoing overlap block
         makeSlot('OFF-05', 3, anchor + 4 * DAY_MS + 3 * HOUR_MS, 60),
       ],
     },

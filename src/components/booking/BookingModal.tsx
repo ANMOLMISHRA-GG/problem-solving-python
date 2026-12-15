@@ -230,6 +230,16 @@ export const BookingModal: React.FC<BookingModalProps> = ({ offer, onClose }) =>
                         )}
                       </p>
                       <p className="text-xs text-[#575b66] dark:text-zinc-400">{mentor.roleTitle}</p>
+                      <div className="mt-1.5 flex flex-wrap gap-1">
+                        {mentor.skillsToTeach.slice(0, 3).map((skill) => (
+                          <span
+                            key={skill}
+                            className="rounded-full bg-white px-2 py-0.5 text-[10px] font-medium text-[#2b547e] ring-1 ring-[#d9e2ec] dark:bg-zinc-800 dark:text-sky-300 dark:ring-zinc-700"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
                   <div className="flex items-center gap-4 text-xs">
