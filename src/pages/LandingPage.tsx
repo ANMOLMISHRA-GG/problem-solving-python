@@ -13,6 +13,7 @@ import {
   Wallet,
 } from 'lucide-react';
 import { BookingModal } from '../components/booking/BookingModal';
+import { HeroCornerVideo } from '../components/hero/HeroCornerVideo';
 import { OfferCard } from '../components/marketplace/OfferCard';
 import { AnimationCard } from '../components/ui/AnimationCard';
 import {
@@ -93,9 +94,9 @@ export const LandingPage: React.FC = () => {
   return (
     <div>
       {/* EDITORIAL HERO */}
-      <section className="bg-editorial-wash pb-14 pt-10 sm:pb-16 sm:pt-14">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
+      <section className="bg-editorial-wash relative overflow-hidden pb-14 pt-10 sm:pb-16 sm:pt-14">
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="relative z-10 max-w-2xl">
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -160,6 +161,8 @@ export const LandingPage: React.FC = () => {
               </MagneticWrap>
             </motion.div>
           </div>
+
+          <HeroCornerVideo />
 
           {/* FLOATING 3-SEGMENT FINDER BAR */}
           <motion.form
