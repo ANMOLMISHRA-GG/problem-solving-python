@@ -171,7 +171,7 @@ export const LandingPage: React.FC = () => {
           >
             <div className="grid items-center gap-2 md:grid-cols-12">
               <div className="flex items-center gap-3 px-4 py-2.5 md:col-span-5 md:border-r md:border-[#ece9e2] dark:md:border-zinc-800">
-                <Search className="h-4 w-4 shrink-0 text-[#575b66]" />
+                <Search className="h-4 w-4 shrink-0 text-[#2b547e] dark:text-sky-400" />
                 <div className="min-w-0 flex-1">
                   <label
                     htmlFor="hero-finder-query"
@@ -191,7 +191,7 @@ export const LandingPage: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-3 px-4 py-2.5 md:col-span-3 md:border-r md:border-[#ece9e2] dark:md:border-zinc-800">
-                <Compass className="h-4 w-4 shrink-0 text-[#575b66]" />
+                <Compass className="h-4 w-4 shrink-0 text-[#2b547e] dark:text-sky-400" />
                 <div className="min-w-0 flex-1">
                   <label
                     htmlFor="hero-finder-category"
@@ -216,7 +216,7 @@ export const LandingPage: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-3 px-4 py-2.5 md:col-span-2">
-                <Coins className="h-4 w-4 shrink-0 text-[#575b66]" />
+                <Coins className="h-4 w-4 shrink-0 text-[#2b547e] dark:text-sky-400" />
                 <div className="min-w-0 flex-1">
                   <label
                     htmlFor="hero-finder-credits"
@@ -261,7 +261,7 @@ export const LandingPage: React.FC = () => {
               to="/marketplace"
               className="flex items-center gap-3 px-5 py-4 transition hover:bg-[#f6f5f2]/60 lg:rounded-l-3xl dark:hover:bg-zinc-800/50"
             >
-              <Compass className="h-4 w-4 shrink-0 text-[#881337] dark:text-rose-400" />
+              <Compass className="h-4 w-4 shrink-0 text-[#2b547e] dark:text-sky-400" />
               <div>
                 <p className="text-xs font-semibold text-[#141519] dark:text-white">
                   Marketplace
@@ -291,7 +291,7 @@ export const LandingPage: React.FC = () => {
               to="/sessions"
               className="flex items-center gap-3 px-5 py-4 transition hover:bg-[#f6f5f2]/60 dark:hover:bg-zinc-800/50"
             >
-              <CalendarClock className="h-4 w-4 shrink-0 text-[#881337] dark:text-rose-400" />
+              <CalendarClock className="h-4 w-4 shrink-0 text-[#2b547e] dark:text-sky-400" />
               <div>
                 <p className="text-xs font-semibold text-[#141519] dark:text-white">
                   Smart Booking
@@ -321,7 +321,7 @@ export const LandingPage: React.FC = () => {
               to="/mentor"
               className="flex items-center gap-3 px-5 py-4 transition hover:bg-[#f6f5f2]/60 lg:rounded-r-3xl dark:hover:bg-zinc-800/50"
             >
-              <Layers className="h-4 w-4 shrink-0 text-[#881337] dark:text-rose-400" />
+              <Layers className="h-4 w-4 shrink-0 text-[#2b547e] dark:text-sky-400" />
               <div>
                 <p className="text-xs font-semibold text-[#141519] dark:text-white">
                   Mentor Desk
@@ -351,7 +351,7 @@ export const LandingPage: React.FC = () => {
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-semibold tracking-wider text-[#881337] uppercase dark:text-rose-400">
+            <p className="text-xs font-semibold tracking-wider text-[#2b547e] uppercase dark:text-sky-400">
               Live Exchange
             </p>
             <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-[#141519] sm:text-3xl dark:text-white">

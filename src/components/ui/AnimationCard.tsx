@@ -16,8 +16,9 @@ interface AnimationCardProps {
 }
 
 /**
- * Editorial card container with 3D perspective tilt,
+ * Single-element editorial card container with 3D perspective tilt,
  * cursor-tracked radial spotlight sheen, and smooth entrance animation.
+ * No extra outer wrapper div so CSS Grid col-span-* and margin utilities apply directly.
  */
 export const AnimationCard: React.FC<AnimationCardProps> = ({
   children,
@@ -44,7 +45,7 @@ export const AnimationCard: React.FC<AnimationCardProps> = ({
     { stiffness: 220, damping: 24 }
   );
 
-  const spotlightBg = useMotionTemplate`radial-gradient(340px circle at ${spotX}px ${spotY}px, rgba(136, 19, 55, 0.085), transparent 72%)`;
+  const spotlightBg = useMotionTemplate`radial-gradient(340px circle at ${spotX}px ${spotY}px, rgba(43, 84, 126, 0.09), rgba(136, 19, 55, 0.05) 45%, transparent 75%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!hoverable || !cardRef.current) return;
@@ -65,32 +66,34 @@ export const AnimationCard: React.FC<AnimationCardProps> = ({
   };
 
   return (
-    <div style={{ perspective: 1000 }} className="h-full">
-      <motion.div
-        ref={cardRef}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        style={hoverable ? { rotateX, rotateY, transformStyle: 'preserve-3d' } : undefined}
-        initial={{ opacity: 0, y: 22, scale: 0.98 }}
-        whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.12 }}
-        transition={{
-          duration: 0.55,
-          delay: Math.min(index * 0.06, 0.3),
-          ease: [0.16, 1, 0.3, 1],
-        }}
-        whileHover={hoverable ? { y: -6 } : undefined}
-        className={`group relative h-full overflow-hidden rounded-2xl border border-[#e6e3dc] bg-white shadow-[0_6px_24px_-12px_rgba(20,21,25,0.08)] transition-[border-color,box-shadow] duration-300 hover:border-[#cfc9be] hover:shadow-[0_22px_44px_-18px_rgba(20,21,25,0.16)] dark:border-zinc-800 dark:bg-[#141418] dark:hover:border-zinc-700 ${className}`}
-      >
-        {hoverable && (
-          <motion.div
-            aria-hidden="true"
-            style={{ background: spotlightBg }}
-            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-          />
-        )}
-        <div className="relative z-10 h-full">{children}</div>
-      </motion.div>
-    </div>
+    <motion.div
+      ref={cardRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={
+        hoverable
+          ? { transformPerspective: 1000, rotateX, rotateY }
+          : undefined
+      }
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{
+        duration: 0.5,
+        delay: Math.min(index * 0.06, 0.28),
+        ease: [0.16, 1, 0.3, 1],
+      }}
+      whileHover={hoverable ? { y: -5 } : undefined}
+      className={`group relative overflow-hidden rounded-2xl border border-[#e6e3dc] bg-white/95 shadow-[0_8px_28px_-14px_rgba(20,21,25,0.08)] backdrop-blur-xs transition-[border-color,box-shadow] duration-300 hover:border-[#c8d4e0] hover:shadow-[0_24px_48px_-18px_rgba(43,84,126,0.16)] dark:border-zinc-800 dark:bg-[#141418]/95 dark:hover:border-slate-700 ${className}`}
+    >
+      {hoverable && (
+        <motion.div
+          aria-hidden="true"
+          style={{ background: spotlightBg }}
+          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        />
+      )}
+      <div className="relative z-10 h-full">{children}</div>
+    </motion.div>
   );
 };

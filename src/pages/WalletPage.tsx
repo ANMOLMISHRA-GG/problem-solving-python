@@ -88,9 +88,9 @@ export const WalletPage: React.FC = () => {
             <span className="text-[11px] font-semibold tracking-wider text-[#575b66] uppercase">
               Earned
             </span>
-            <TrendingUp className="h-4 w-4 text-[#141519] dark:text-zinc-200" />
+            <TrendingUp className="h-4 w-4 text-[#2b547e] dark:text-sky-400" />
           </div>
-          <p className="mt-3 font-mono-code text-3xl font-extrabold text-[#141519] dark:text-white">
+          <p className="mt-3 font-mono-code text-3xl font-extrabold text-[#2b547e] dark:text-sky-400">
             +{currentWallet.totalEarned}
           </p>
           <p className="mt-2 text-xs text-[#575b66] dark:text-zinc-400">From completed mentoring</p>

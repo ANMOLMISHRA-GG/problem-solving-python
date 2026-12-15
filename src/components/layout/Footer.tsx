@@ -4,7 +4,7 @@ import { STUDENT_NAME, STUDENT_ROLL_NUMBER } from '../../config/appConfig';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="mt-auto border-t border-[#e6e3dc] bg-white py-5 dark:border-zinc-800 dark:bg-[#0b0b0e]">
+    <footer className="relative z-10 mt-auto border-t border-[#e6e3dc] bg-white/90 py-5 backdrop-blur-sm dark:border-zinc-800 dark:bg-[#0b0b0e]/90">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 sm:px-6 md:flex-row lg:px-8">
         <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-[#575b66] md:justify-start dark:text-zinc-400">
           <span className="font-display font-bold text-[#141519] dark:text-white">SkillSwap</span>

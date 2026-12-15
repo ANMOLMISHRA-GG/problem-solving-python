@@ -52,7 +52,7 @@ export const OfferCard: React.FC<OfferCardProps> = ({
                 Fully Booked
               </span>
             ) : (
-              <span className="shrink-0 font-mono-code text-[11px] font-semibold text-[#575b66] dark:text-zinc-400">
+              <span className="shrink-0 rounded-full bg-[#edf2f7] px-2.5 py-0.5 font-mono-code text-[11px] font-semibold text-[#2b547e] dark:bg-slate-800/80 dark:text-sky-300">
                 {openSlots} open
               </span>
             )}
@@ -83,8 +83,8 @@ export const OfferCard: React.FC<OfferCardProps> = ({
               isFeatured ? 'px-4 py-3 text-xs sm:text-sm' : 'px-3 py-2 text-xs'
             }`}
           >
-            <div className="flex items-center gap-1.5 font-medium text-[#575b66] dark:text-zinc-300">
-              <Clock className="h-3.5 w-3.5 opacity-70" />
+            <div className="flex items-center gap-1.5 font-medium text-[#2b547e] dark:text-sky-300">
+              <Clock className="h-3.5 w-3.5 opacity-80" />
               {offer.durationMinutes} min
             </div>
             <div className="flex items-center justify-center gap-1 font-semibold text-[#141519] dark:text-zinc-200">

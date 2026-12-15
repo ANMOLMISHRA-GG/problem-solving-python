@@ -3,9 +3,13 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import { AnimatePresence, motion } from 'framer-motion';
 import { Footer } from './components/layout/Footer';
 import { Navbar } from './components/layout/Navbar';
-import { CursorAnimation, ScrollProgressAnimation } from './components/ui/Animations';
+import {
+  AmbientCanvasBackground,
+  CursorAnimation,
+  ScrollProgressAnimation,
+} from './components/ui/Animations';
 import { ToastContainer } from './components/ui/ToastContainer';
-import { SkillSwapProvider } from './context/SkillSwapContext';
+import { SkillSwapProvider, useSkillSwap } from './context/SkillSwapContext';
 import { LandingPage } from './pages/LandingPage';
 import { MarketplacePage } from './pages/MarketplacePage';
 import { MentorDeskPage } from './pages/MentorDeskPage';
@@ -23,7 +27,7 @@ const AnimatedRoutes: React.FC = () => {
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -8 }}
         transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-        className="flex-1"
+        className="relative z-10 flex-1"
       >
         <Routes location={location}>
           <Route path="/" element={<LandingPage />} />
@@ -38,19 +42,28 @@ const AnimatedRoutes: React.FC = () => {
   );
 };
 
+const AppShell: React.FC = () => {
+  const { theme } = useSkillSwap();
+
+  return (
+    <BrowserRouter>
+      <div className="relative flex min-h-screen flex-col bg-[#f6f5f2] text-[#141519] transition-colors dark:bg-[#0b0b0e] dark:text-zinc-100">
+        <AmbientCanvasBackground theme={theme} />
+        <ScrollProgressAnimation />
+        <CursorAnimation />
+        <Navbar />
+        <AnimatedRoutes />
+        <Footer />
+        <ToastContainer />
+      </div>
+    </BrowserRouter>
+  );
+};
+
 export const App: React.FC = () => {
   return (
     <SkillSwapProvider>
-      <BrowserRouter>
-        <div className="flex min-h-screen flex-col bg-[#f6f5f2] text-[#141519] transition-colors dark:bg-[#0b0b0e] dark:text-zinc-100">
-          <ScrollProgressAnimation />
-          <CursorAnimation />
-          <Navbar />
-          <AnimatedRoutes />
-          <Footer />
-          <ToastContainer />
-        </div>
-      </BrowserRouter>
+      <AppShell />
     </SkillSwapProvider>
   );
 };
