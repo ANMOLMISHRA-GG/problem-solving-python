@@ -1,3 +1,4 @@
+
 import React, { useEffect, useRef } from 'react';
 
 const HERO_VIDEO_URL =
@@ -87,7 +88,7 @@ export const HeroCornerVideo: React.FC = () => {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none relative mt-6 aspect-square w-full overflow-hidden rounded-3xl [mask-image:radial-gradient(ellipse_82%_85%_at_62%_48%,black_40%,transparent_98%)] md:aspect-video lg:absolute lg:right-0 lg:top-0 lg:z-0 lg:mt-0 lg:aspect-auto lg:h-[460px] lg:w-[48%] lg:rounded-none lg:[mask-image:radial-gradient(ellipse_84%_86%_at_72%_46%,black_36%,transparent_98%)]"
+      className="pointer-events-none relative mt-6 aspect-square w-full overflow-hidden rounded-3xl md:aspect-video lg:absolute lg:-right-4 lg:-top-4 lg:z-0 lg:mt-0 lg:aspect-auto lg:h-[540px] lg:w-[54%] lg:rounded-none lg:[mask-image:linear-gradient(to_right,transparent_0%,black_20%,black_100%)]"
     >
       <video
         ref={videoRef}
@@ -95,7 +96,7 @@ export const HeroCornerVideo: React.FC = () => {
         muted
         playsInline
         preload="auto"
-        className="h-full w-full object-cover object-right mix-blend-multiply brightness-[1.03] contrast-[1.04] lg:object-right-bottom dark:mix-blend-normal dark:brightness-90 dark:contrast-105 dark:opacity-85"
+        className="h-full w-full object-cover object-right mix-blend-multiply brightness-[1.08] contrast-[1.08] lg:object-right-top dark:mix-blend-normal dark:brightness-90 dark:contrast-105 dark:opacity-90"
       />
     </div>
   );

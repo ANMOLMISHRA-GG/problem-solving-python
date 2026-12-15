@@ -170,7 +170,7 @@ export const LandingPage: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.48, ease: [0.16, 1, 0.3, 1] }}
             onSubmit={handleFinderSubmit}
-            className="mt-12 rounded-3xl border border-[#e6e3dc] bg-white p-2 shadow-[0_18px_45px_-20px_rgba(20,21,25,0.16)] md:rounded-full dark:border-zinc-800 dark:bg-[#141418]"
+            className="relative z-20 mt-12 rounded-3xl border border-[#e6e3dc] bg-white p-2 shadow-[0_18px_45px_-20px_rgba(20,21,25,0.16)] md:rounded-full dark:border-zinc-800 dark:bg-[#141418]"
           >
             <div className="grid items-center gap-2 md:grid-cols-12">
               <div className="flex items-center gap-3 px-4 py-2.5 md:col-span-5 md:border-r md:border-[#ece9e2] dark:md:border-zinc-800">
@@ -258,7 +258,7 @@ export const LandingPage: React.FC = () => {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.54, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-5 grid divide-y divide-[#ece9e2] rounded-3xl border border-[#e6e3dc] bg-white sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-5 lg:divide-x dark:divide-zinc-800 dark:border-zinc-800 dark:bg-[#141418]"
+            className="relative z-20 mt-5 grid divide-y divide-[#ece9e2] rounded-3xl border border-[#e6e3dc] bg-white sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-5 lg:divide-x dark:divide-zinc-800 dark:border-zinc-800 dark:bg-[#141418]"
           >
             <Link
               to="/marketplace"
