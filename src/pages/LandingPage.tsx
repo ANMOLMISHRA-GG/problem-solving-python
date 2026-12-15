@@ -94,10 +94,10 @@ export const LandingPage: React.FC = () => {
   return (
     <div>
       {/* EDITORIAL HERO */}
-      <section className="bg-editorial-wash relative overflow-hidden pb-14 pt-6 sm:pb-16 sm:pt-10">
-        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-4">
-            <div className="relative z-10 lg:col-span-6 lg:py-6">
+      <section className="bg-editorial-wash relative overflow-hidden pb-14 pt-4 sm:pb-16 sm:pt-6">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-4 lg:grid-cols-12 lg:gap-0">
+            <div className="relative z-10 lg:col-span-5 lg:py-8">
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -163,7 +163,7 @@ export const LandingPage: React.FC = () => {
               </motion.div>
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-7">
               <HeroCornerVideo />
             </div>
           </div>
@@ -174,7 +174,7 @@ export const LandingPage: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.48, ease: [0.16, 1, 0.3, 1] }}
             onSubmit={handleFinderSubmit}
-            className="relative z-20 mt-6 rounded-3xl border border-[#e6e3dc] bg-white p-2 shadow-[0_18px_45px_-20px_rgba(20,21,25,0.14)] md:rounded-full lg:mt-4 dark:border-zinc-800 dark:bg-[#141418]"
+            className="relative z-20 mt-4 rounded-3xl border border-[#e6e3dc] bg-white p-2 shadow-[0_18px_45px_-20px_rgba(20,21,25,0.14)] md:rounded-full lg:-mt-2 dark:border-zinc-800 dark:bg-[#141418]"
           >
             <div className="grid items-center gap-2 md:grid-cols-12">
               <div className="flex items-center gap-3 px-4 py-2.5 md:col-span-5 md:border-r md:border-[#ece9e2] dark:md:border-zinc-800">
