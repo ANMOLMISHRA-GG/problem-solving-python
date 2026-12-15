@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #f6f5f2;
+    color: #111827;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    background-color: #0b0b0e;
+    color: #f4f4f5;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-editorial {
+    font-family: var(--font-serif);
+  }
+
+  .font-mono-code {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Soft warm atmospheric studio wash for the landing hero */
+.bg-editorial-wash {
+  background:
+    radial-gradient(ellipse 70% 60% at 85% 20%, rgba(190, 200, 212, 0.42), transparent 65%),
+    radial-gradient(ellipse 55% 50% at 15% 15%, rgba(255, 255, 255, 0.9), transparent 70%),
+    linear-gradient(180deg, #f1f0ec 0%, #f6f5f2 55%, #f6f5f2 100%);
+}
+
+.dark .bg-editorial-wash {
+  background:
+    radial-gradient(ellipse 65% 55% at 85% 20%, rgba(99, 102, 241, 0.14), transparent 65%),
+    radial-gradient(ellipse 50% 45% at 15% 15%, rgba(159, 18, 57, 0.1), transparent 70%),
+    linear-gradient(180deg, #0d0d12 0%, #0b0b0e 60%, #0b0b0e 100%);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.45);
+}

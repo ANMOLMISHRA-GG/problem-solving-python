@@ -1,0 +1,55 @@
+import React from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Footer } from './components/layout/Footer';
+import { Navbar } from './components/layout/Navbar';
+import { ToastContainer } from './components/ui/ToastContainer';
+import { SkillSwapProvider } from './context/SkillSwapContext';
+import { LandingPage } from './pages/LandingPage';
+import { MarketplacePage } from './pages/MarketplacePage';
+import { MentorDeskPage } from './pages/MentorDeskPage';
+import { SessionsPage } from './pages/SessionsPage';
+import { WalletPage } from './pages/WalletPage';
+
+const AnimatedRoutes: React.FC = () => {
+  const location = useLocation();
+
+  return (
+    <AnimatePresence mode="wait">
+      <motion.main
+        key={location.pathname}
+        initial={{ opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -4 }}
+        transition={{ duration: 0.2, ease: 'easeOut' }}
+        className="flex-1"
+      >
+        <Routes location={location}>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/marketplace" element={<MarketplacePage />} />
+          <Route path="/wallet" element={<WalletPage />} />
+          <Route path="/sessions" element={<SessionsPage />} />
+          <Route path="/mentor" element={<MentorDeskPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </motion.main>
+    </AnimatePresence>
+  );
+};
+
+export const App: React.FC = () => {
+  return (
+    <SkillSwapProvider>
+      <BrowserRouter>
+        <div className="flex min-h-screen flex-col bg-[#f6f5f2] text-slate-900 transition-colors dark:bg-[#0b0b0e] dark:text-zinc-100">
+          <Navbar />
+          <AnimatedRoutes />
+          <Footer />
+          <ToastContainer />
+        </div>
+      </BrowserRouter>
+    </SkillSwapProvider>
+  );
+};
+
+export default App;
