@@ -123,8 +123,7 @@ export function createSeedData(nowMs: number = Date.now()): SkillSwapState {
       level: 'Intermediate',
       durationMinutes: 60,
       creditCost: 3,
-      description:
-        'Master unions, generics, and strict contracts in real React code.',
+      description: 'Discriminated unions & strict React types.',
       createdAt: isoOffset(anchor, -7 * DAY_MS),
       slots: [
         // Slot 1 is occupied by Liam's active booking that started 45m ago -> ready for Mentor Desk completion!
@@ -141,8 +140,7 @@ export function createSeedData(nowMs: number = Date.now()): SkillSwapState {
       level: 'Beginner',
       durationMinutes: 60,
       creditCost: 3,
-      description:
-        'Build reusable Figma variables, auto-layout frames, and clean specs.',
+      description: 'Design tokens & auto-layout component specs.',
       createdAt: isoOffset(anchor, -6 * DAY_MS),
       slots: [
         makeSlot('OFF-02', 1, anchor + 8 * HOUR_MS, 60),
@@ -158,8 +156,7 @@ export function createSeedData(nowMs: number = Date.now()): SkillSwapState {
       level: 'Advanced',
       durationMinutes: 60,
       creditCost: 5,
-      description:
-        'Craft restrained spring physics, layout shifts, and tactile UI polish.',
+      description: 'Spring physics & tactile UI micro-motion.',
       createdAt: isoOffset(anchor, -5 * DAY_MS),
       slots: [
         makeSlot('OFF-03', 1, anchor + 1 * DAY_MS + 6 * HOUR_MS, 60),
@@ -174,8 +171,7 @@ export function createSeedData(nowMs: number = Date.now()): SkillSwapState {
       level: 'Beginner',
       durationMinutes: 30,
       creditCost: 2,
-      description:
-        'Learn thumb independence and your first clean fingerstyle pattern.',
+      description: 'Thumb independence & classic fingerstyle basics.',
       createdAt: isoOffset(anchor, -5 * DAY_MS),
       slots: [
         makeSlot('OFF-04', 1, anchor + 10 * HOUR_MS, 30),
@@ -191,8 +187,7 @@ export function createSeedData(nowMs: number = Date.now()): SkillSwapState {
       level: 'Intermediate',
       durationMinutes: 60,
       creditCost: 3,
-      description:
-        'Practice natural campus dialogue with gentle grammar feedback.',
+      description: 'Real-world dialogue with gentle grammar tips.',
       createdAt: isoOffset(anchor, -4 * DAY_MS),
       slots: [
         makeSlot('OFF-05', 1, anchor + 14 * HOUR_MS, 60),
@@ -208,8 +203,7 @@ export function createSeedData(nowMs: number = Date.now()): SkillSwapState {
       level: 'Advanced',
       durationMinutes: 60,
       creditCost: 4,
-      description:
-        'Walk through BFS, Dijkstra, and topological sort with visual dry runs.',
+      description: 'BFS, Dijkstra & topological sort visual runs.',
       createdAt: isoOffset(anchor, -4 * DAY_MS),
       slots: [
         makeSlot('OFF-06', 1, anchor + 1 * DAY_MS + 3 * HOUR_MS, 60), // Intentional same time as OFF-01 S2 to easily demo overlap check!
@@ -224,8 +218,7 @@ export function createSeedData(nowMs: number = Date.now()): SkillSwapState {
       level: 'Beginner',
       durationMinutes: 30,
       creditCost: 2,
-      description:
-        'Understand eigenvalues, determinants, and transforms geometrically.',
+      description: 'Geometric intuition for eigenvalues & matrices.',
       createdAt: isoOffset(anchor, -4 * DAY_MS),
       slots: [
         makeSlot('OFF-07', 1, anchor + 9 * HOUR_MS, 30),
@@ -241,8 +234,7 @@ export function createSeedData(nowMs: number = Date.now()): SkillSwapState {
       level: 'Beginner',
       durationMinutes: 30,
       creditCost: 1,
-      description:
-        'Learn interactive rebase, cherry-pick, and clean pull-request habits.',
+      description: 'Interactive rebase, cherry-pick & clean PRs.',
       createdAt: isoOffset(anchor, -3 * DAY_MS),
       slots: [
         makeSlot('OFF-08', 1, anchor + 7 * HOUR_MS, 30),
@@ -258,8 +250,7 @@ export function createSeedData(nowMs: number = Date.now()): SkillSwapState {
       level: 'Beginner',
       durationMinutes: 30,
       creditCost: 2,
-      description:
-        'Master nasal vowels, liaisons, and everyday phrasing in 1-on-1 speech.',
+      description: 'Nasal vowels, liaisons & everyday café speech.',
       createdAt: isoOffset(anchor, -3 * DAY_MS),
       slots: [
         makeSlot('OFF-09', 1, anchor + 12 * HOUR_MS, 30),
@@ -274,8 +265,7 @@ export function createSeedData(nowMs: number = Date.now()): SkillSwapState {
       level: 'Intermediate',
       durationMinutes: 60,
       creditCost: 3,
-      description:
-        'Transform messy CSVs into fast analytical tables using DuckDB.',
+      description: 'Fast CSV & Parquet analytics using DuckDB.',
       createdAt: isoOffset(anchor, -3 * DAY_MS),
       slots: [
         makeSlot('OFF-10', 1, anchor + 1 * DAY_MS + 4 * HOUR_MS, 60),
@@ -290,8 +280,7 @@ export function createSeedData(nowMs: number = Date.now()): SkillSwapState {
       level: 'Beginner',
       durationMinutes: 30,
       creditCost: 1,
-      description:
-        'Organize linked courses, deadlines, and study trackers in 30 minutes.',
+      description: 'Linked course trackers & study workflows.',
       createdAt: isoOffset(anchor, -2 * DAY_MS),
       slots: [
         makeSlot('OFF-11', 1, anchor + 16 * HOUR_MS, 30),
@@ -307,8 +296,7 @@ export function createSeedData(nowMs: number = Date.now()): SkillSwapState {
       level: 'Intermediate',
       durationMinutes: 60,
       creditCost: 3,
-      description:
-        'Write RANK, LAG, and rolling cohort queries without slow subqueries.',
+      description: 'RANK, LAG & cohort retention SQL queries.',
       createdAt: isoOffset(anchor, -2 * DAY_MS),
       // Fully Booked initially (its 1 slot is occupied by Sofia's BK-1008; cancelling reopens it!)
       slots: [makeSlot('OFF-12', 1, nowMs + 50 * 60 * 1000, 60, 'BK-1008')],
@@ -321,8 +309,7 @@ export function createSeedData(nowMs: number = Date.now()): SkillSwapState {
       level: 'Intermediate',
       durationMinutes: 60,
       creditCost: 3,
-      description:
-        'Layer warm chords, swing drums, and clean mix balance in 16 bars.',
+      description: 'Rhodes chords, swing drums & 16-bar mixdown.',
       createdAt: isoOffset(anchor, -1 * DAY_MS),
       slots: [
         makeSlot('OFF-13', 1, nowMs + 6 * HOUR_MS, 60, 'BK-1009'),
@@ -337,8 +324,7 @@ export function createSeedData(nowMs: number = Date.now()): SkillSwapState {
       level: 'Intermediate',
       durationMinutes: 30,
       creditCost: 2,
-      description:
-        'Refine Swiss scale ratios, optical spacing, and editorial font pairing.',
+      description: 'Swiss scale ratios, spacing & font pairing.',
       createdAt: isoOffset(anchor, -1 * DAY_MS),
       slots: [
         makeSlot('OFF-14', 1, anchor + 11 * HOUR_MS, 30),

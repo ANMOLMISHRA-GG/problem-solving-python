@@ -15,6 +15,12 @@ import {
 import { BookingModal } from '../components/booking/BookingModal';
 import { OfferCard } from '../components/marketplace/OfferCard';
 import { LusionCard } from '../components/ui/LusionCard';
+import {
+  AnimatedCounter,
+  LusionMarquee,
+  LusionSplitText,
+  MagneticWrap,
+} from '../components/ui/LusionEffects';
 import { MemberAvatar } from '../components/ui/MemberAvatar';
 import { STUDENT_NAME, STUDENT_ROLL_NUMBER } from '../config/appConfig';
 import { useSkillSwap } from '../context/SkillSwapContext';
@@ -69,7 +75,7 @@ export const LandingPage: React.FC = () => {
       previewCategory === 'All'
         ? state.offers
         : state.offers.filter((o) => o.category === previewCategory);
-    return filtered.slice(0, 6);
+    return filtered.slice(0, 4);
   }, [state.offers, previewCategory]);
 
   const topMentors = useMemo(() => getTopMentorsLeaderboard(state).slice(0, 3), [state]);
@@ -93,7 +99,7 @@ export const LandingPage: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
               className="inline-flex items-center gap-2.5 rounded-full border border-[#e6e3dc] bg-white/90 px-4 py-1.5 text-[11px] font-semibold tracking-[0.12em] text-[#881337] uppercase shadow-xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-rose-400"
             >
               <span>Peer Time-Credit Exchange</span>
@@ -103,56 +109,63 @@ export const LandingPage: React.FC = () => {
               </span>
             </motion.div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-[#141519] sm:text-5xl lg:text-[3.5rem] dark:text-white"
-            >
-              Your Skills Are Someone Else&apos;s{' '}
-              <span className="font-editorial block font-semibold italic text-[#881337] sm:inline dark:text-rose-400">
-                Superpower.
+            <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-[#141519] sm:text-5xl lg:text-[3.5rem] dark:text-white">
+              <LusionSplitText text="Your Skills Are Someone Else's" delay={0.05} />{' '}
+              <span className="inline-block overflow-hidden align-bottom">
+                <motion.span
+                  initial={{ y: '110%', opacity: 0 }}
+                  animate={{ y: '0%', opacity: 1 }}
+                  transition={{ duration: 0.7, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
+                  className="font-editorial inline-block font-semibold italic text-[#881337] dark:text-rose-400"
+                >
+                  Superpower.
+                </motion.span>
               </span>
-            </motion.h1>
+            </h1>
 
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.5, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
               className="mt-5 text-sm font-medium text-[#575b66] sm:text-base dark:text-zinc-300"
             >
-              {liveStats.totalOffers} Skill Offers &nbsp;·&nbsp; {liveStats.totalOpenSlots} Open
-              Slots &nbsp;·&nbsp; {liveStats.totalMembers} Demo Members &nbsp;·&nbsp;{' '}
-              {liveStats.completedSessions} Completed Swaps
+              <AnimatedCounter value={liveStats.totalOffers} /> Skill Offers &nbsp;·&nbsp;{' '}
+              <AnimatedCounter value={liveStats.totalOpenSlots} /> Open Slots &nbsp;·&nbsp;{' '}
+              <AnimatedCounter value={liveStats.totalMembers} /> Demo Members &nbsp;·&nbsp;{' '}
+              <AnimatedCounter value={liveStats.completedSessions} /> Completed Swaps
             </motion.p>
 
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.5, delay: 0.44, ease: [0.16, 1, 0.3, 1] }}
               className="mt-7 flex flex-wrap items-center gap-3.5"
             >
-              <Link
-                to="/marketplace"
-                className="inline-flex items-center gap-2 rounded-full bg-[#141519] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#881337] dark:bg-white dark:text-[#141519] dark:hover:bg-rose-100"
-              >
-                Explore Skills
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                to="/sessions"
-                className="inline-flex items-center gap-2 rounded-full border border-[#e6e3dc] bg-white px-6 py-3 text-sm font-semibold text-[#141519] transition hover:border-[#cfc9be] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
-              >
-                Start Learning
-              </Link>
+              <MagneticWrap>
+                <Link
+                  to="/marketplace"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#141519] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#881337] dark:bg-white dark:text-[#141519] dark:hover:bg-rose-100"
+                >
+                  Explore Skills
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </MagneticWrap>
+              <MagneticWrap>
+                <Link
+                  to="/sessions"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#e6e3dc] bg-white px-6 py-3 text-sm font-semibold text-[#141519] transition hover:border-[#cfc9be] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                >
+                  Start Learning
+                </Link>
+              </MagneticWrap>
             </motion.div>
           </div>
 
           {/* FLOATING 3-SEGMENT FINDER BAR */}
           <motion.form
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.55, delay: 0.48, ease: [0.16, 1, 0.3, 1] }}
             onSubmit={handleFinderSubmit}
             className="mt-12 rounded-3xl border border-[#e6e3dc] bg-white p-2 shadow-[0_18px_45px_-20px_rgba(20,21,25,0.16)] md:rounded-full dark:border-zinc-800 dark:bg-[#141418]"
           >
@@ -239,9 +252,9 @@ export const LandingPage: React.FC = () => {
 
           {/* 5-COLUMN CORE MODULES STRIP */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.55, delay: 0.54, ease: [0.16, 1, 0.3, 1] }}
             className="mt-5 grid divide-y divide-[#ece9e2] rounded-3xl border border-[#e6e3dc] bg-white sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-5 lg:divide-x dark:divide-zinc-800 dark:border-zinc-800 dark:bg-[#141418]"
           >
             <Link
@@ -322,14 +335,26 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* FEATURED OFFERS */}
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+      {/* LUSION KINETIC MARQUEE */}
+      <LusionMarquee
+        items={[
+          'Teach One Hour · Learn One Hour',
+          'Keep Every Credit Honest',
+          '10 Starting Credits',
+          '2-Hour Refund Guarantee',
+          'Max 3 Active Bookings',
+          'Verified Peer Ratings',
+        ]}
+      />
+
+      {/* FEATURED SKILL OFFERS (LARGE 2-COL ARCHITECTURAL CARDS + 1-LINE BRIEF) */}
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-semibold tracking-wider text-[#881337] uppercase dark:text-rose-400">
               Live Exchange
             </p>
-            <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-[#141519] dark:text-white">
+            <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-[#141519] sm:text-3xl dark:text-white">
               Featured Skill Offers
             </h2>
           </div>
@@ -369,12 +394,13 @@ export const LandingPage: React.FC = () => {
           ))}
         </div>
 
-        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-7 grid gap-6 md:grid-cols-2">
           {featuredOffers.map((offer, idx) => (
             <OfferCard
               key={offer.id}
               offer={offer}
               index={idx}
+              variant="featured"
               onSelect={(o) => setSelectedOffer(o)}
             />
           ))}

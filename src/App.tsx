@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import { AnimatePresence, motion } from 'framer-motion';
 import { Footer } from './components/layout/Footer';
 import { Navbar } from './components/layout/Navbar';
+import { LusionCursor, LusionScrollProgress } from './components/ui/LusionEffects';
 import { ToastContainer } from './components/ui/ToastContainer';
 import { SkillSwapProvider } from './context/SkillSwapContext';
 import { LandingPage } from './pages/LandingPage';
@@ -18,10 +19,10 @@ const AnimatedRoutes: React.FC = () => {
     <AnimatePresence mode="wait">
       <motion.main
         key={location.pathname}
-        initial={{ opacity: 0, y: 6 }}
+        initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -4 }}
-        transition={{ duration: 0.2, ease: 'easeOut' }}
+        exit={{ opacity: 0, y: -8 }}
+        transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
         className="flex-1"
       >
         <Routes location={location}>
@@ -41,7 +42,9 @@ export const App: React.FC = () => {
   return (
     <SkillSwapProvider>
       <BrowserRouter>
-        <div className="flex min-h-screen flex-col bg-[#f6f5f2] text-slate-900 transition-colors dark:bg-[#0b0b0e] dark:text-zinc-100">
+        <div className="flex min-h-screen flex-col bg-[#f6f5f2] text-[#141519] transition-colors dark:bg-[#0b0b0e] dark:text-zinc-100">
+          <LusionScrollProgress />
+          <LusionCursor />
           <Navbar />
           <AnimatedRoutes />
           <Footer />
