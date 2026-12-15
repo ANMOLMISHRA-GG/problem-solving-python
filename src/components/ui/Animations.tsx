@@ -59,25 +59,19 @@ export const AmbientCanvasBackground: React.FC<{ theme: 'light' | 'dark' }> = ({
 
       const isDark = theme === 'dark';
 
-      // 1. Drifting Slate Sapphire & Burgundy Fluid Orbs
+      // 1. Subtle Drifting Ambient Highlights (keeps pure white hero canvas seamless)
       const blobs = [
         {
-          x: width * 0.78 + Math.sin(t * 0.9) * 90 + (pointer.x - width * 0.5) * 0.06,
-          y: height * 0.22 + Math.cos(t * 0.7) * 70 + (pointer.y - height * 0.5) * 0.06,
-          r: Math.max(width, height) * 0.42,
-          color: isDark ? 'rgba(59, 110, 156, 0.16)' : 'rgba(43, 84, 126, 0.13)',
-        },
-        {
-          x: width * 0.2 + Math.cos(t * 0.8) * 85 - (pointer.x - width * 0.5) * 0.04,
-          y: height * 0.72 + Math.sin(t * 0.6) * 65 - (pointer.y - height * 0.5) * 0.04,
-          r: Math.max(width, height) * 0.38,
-          color: isDark ? 'rgba(190, 24, 93, 0.11)' : 'rgba(136, 19, 55, 0.075)',
+          x: width * 0.16 + Math.cos(t * 0.8) * 75,
+          y: height * 0.78 + Math.sin(t * 0.6) * 55,
+          r: Math.max(width, height) * 0.34,
+          color: isDark ? 'rgba(190, 24, 93, 0.11)' : 'rgba(136, 19, 55, 0.035)',
         },
         {
           x: pointer.x,
           y: pointer.y,
-          r: Math.max(width, height) * 0.28,
-          color: isDark ? 'rgba(91, 134, 176, 0.11)' : 'rgba(91, 134, 176, 0.11)',
+          r: Math.max(width, height) * 0.24,
+          color: isDark ? 'rgba(91, 134, 176, 0.11)' : 'rgba(43, 84, 126, 0.045)',
         },
       ];
 

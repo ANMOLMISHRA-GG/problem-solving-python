@@ -88,7 +88,7 @@ export const HeroCornerVideo: React.FC = () => {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none relative mt-6 aspect-square w-full overflow-hidden rounded-3xl md:aspect-video lg:absolute lg:-right-4 lg:-top-4 lg:z-0 lg:mt-0 lg:aspect-auto lg:h-[540px] lg:w-[54%] lg:rounded-none lg:[mask-image:linear-gradient(to_right,transparent_0%,black_20%,black_100%)]"
+      className="pointer-events-none relative flex h-[380px] w-full items-end justify-center overflow-hidden sm:h-[460px] lg:h-[540px] lg:justify-end"
     >
       <video
         ref={videoRef}
@@ -96,7 +96,7 @@ export const HeroCornerVideo: React.FC = () => {
         muted
         playsInline
         preload="auto"
-        className="h-full w-full object-cover object-right mix-blend-multiply brightness-[1.08] contrast-[1.08] lg:object-right-top dark:mix-blend-normal dark:brightness-90 dark:contrast-105 dark:opacity-90"
+        className="h-full w-full object-contain object-bottom mix-blend-multiply brightness-[1.06] contrast-[1.04] lg:object-right-bottom dark:mix-blend-normal dark:brightness-95 dark:contrast-105 dark:opacity-90"
       />
     </div>
   );

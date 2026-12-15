@@ -47,7 +47,7 @@ const AppShell: React.FC = () => {
 
   return (
     <BrowserRouter>
-      <div className="relative flex min-h-screen flex-col bg-[#f6f5f2] text-[#141519] transition-colors dark:bg-[#0b0b0e] dark:text-zinc-100">
+      <div className="relative flex min-h-screen flex-col bg-white text-[#141519] transition-colors dark:bg-[#0b0b0e] dark:text-zinc-100">
         <AmbientCanvasBackground theme={theme} />
         <ScrollProgressAnimation />
         <CursorAnimation />

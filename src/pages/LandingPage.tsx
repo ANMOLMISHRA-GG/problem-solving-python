@@ -94,83 +94,87 @@ export const LandingPage: React.FC = () => {
   return (
     <div>
       {/* EDITORIAL HERO */}
-      <section className="bg-editorial-wash relative overflow-hidden pb-14 pt-10 sm:pb-16 sm:pt-14">
+      <section className="bg-editorial-wash relative overflow-hidden pb-14 pt-6 sm:pb-16 sm:pt-10">
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="relative z-10 max-w-2xl">
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="inline-flex items-center gap-2.5 rounded-full border border-[#e6e3dc] bg-white/90 px-4 py-1.5 text-[11px] font-semibold tracking-[0.12em] text-[#881337] uppercase shadow-xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-rose-400"
-            >
-              <span>Peer Time-Credit Exchange</span>
-              <span className="h-px w-4 bg-[#881337]/40 dark:bg-rose-400/40" />
-              <span className="font-mono-code">
-                {STUDENT_NAME} · {STUDENT_ROLL_NUMBER}
-              </span>
-            </motion.div>
+          <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-4">
+            <div className="relative z-10 lg:col-span-6 lg:py-6">
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                className="inline-flex items-center gap-2.5 rounded-full border border-[#e6e3dc] bg-white px-4 py-1.5 text-[11px] font-semibold tracking-[0.12em] text-[#881337] uppercase shadow-xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-rose-400"
+              >
+                <span>Peer Time-Credit Exchange</span>
+                <span className="h-px w-4 bg-[#881337]/40 dark:bg-rose-400/40" />
+                <span className="font-mono-code">
+                  {STUDENT_NAME} · {STUDENT_ROLL_NUMBER}
+                </span>
+              </motion.div>
 
-            <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-[#141519] sm:text-5xl lg:text-[3.5rem] dark:text-white">
-              <SplitTextAnimation text="Your Skills Are Someone Else's" delay={0.05} />{' '}
-              <span className="inline-block overflow-hidden align-bottom">
-                <motion.span
-                  initial={{ y: '110%', opacity: 0 }}
-                  animate={{ y: '0%', opacity: 1 }}
-                  transition={{ duration: 0.7, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                  className="font-editorial inline-block font-semibold italic text-[#881337] dark:text-rose-400"
-                >
-                  Superpower.
-                </motion.span>
-              </span>
-            </h1>
+              <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-[#141519] sm:text-5xl lg:text-[3.35rem] dark:text-white">
+                <SplitTextAnimation text="Your Skills Are Someone Else's" delay={0.05} />{' '}
+                <span className="inline-block overflow-hidden align-bottom">
+                  <motion.span
+                    initial={{ y: '110%', opacity: 0 }}
+                    animate={{ y: '0%', opacity: 1 }}
+                    transition={{ duration: 0.7, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
+                    className="font-editorial inline-block font-semibold italic text-[#881337] dark:text-rose-400"
+                  >
+                    Superpower.
+                  </motion.span>
+                </span>
+              </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-5 text-sm font-medium text-[#575b66] sm:text-base dark:text-zinc-300"
-            >
-              <AnimatedCounter value={liveStats.totalOffers} /> Skill Offers &nbsp;·&nbsp;{' '}
-              <AnimatedCounter value={liveStats.totalOpenSlots} /> Open Slots &nbsp;·&nbsp;{' '}
-              <AnimatedCounter value={liveStats.totalMembers} /> Demo Members &nbsp;·&nbsp;{' '}
-              <AnimatedCounter value={liveStats.completedSessions} /> Completed Swaps
-            </motion.p>
+              <motion.p
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
+                className="mt-5 text-sm font-medium text-[#575b66] sm:text-base dark:text-zinc-300"
+              >
+                <AnimatedCounter value={liveStats.totalOffers} /> Skill Offers &nbsp;·&nbsp;{' '}
+                <AnimatedCounter value={liveStats.totalOpenSlots} /> Open Slots &nbsp;·&nbsp;{' '}
+                <AnimatedCounter value={liveStats.totalMembers} /> Demo Members &nbsp;·&nbsp;{' '}
+                <AnimatedCounter value={liveStats.completedSessions} /> Completed Swaps
+              </motion.p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.44, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-7 flex flex-wrap items-center gap-3.5"
-            >
-              <MagneticWrap>
-                <Link
-                  to="/marketplace"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#141519] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#881337] dark:bg-white dark:text-[#141519] dark:hover:bg-rose-100"
-                >
-                  Explore Skills
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </MagneticWrap>
-              <MagneticWrap>
-                <Link
-                  to="/sessions"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#e6e3dc] bg-white px-6 py-3 text-sm font-semibold text-[#141519] transition hover:border-[#cfc9be] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
-                >
-                  Start Learning
-                </Link>
-              </MagneticWrap>
-            </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.44, ease: [0.16, 1, 0.3, 1] }}
+                className="mt-7 flex flex-wrap items-center gap-3.5"
+              >
+                <MagneticWrap>
+                  <Link
+                    to="/marketplace"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#141519] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#881337] dark:bg-white dark:text-[#141519] dark:hover:bg-rose-100"
+                  >
+                    Explore Skills
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </MagneticWrap>
+                <MagneticWrap>
+                  <Link
+                    to="/sessions"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#e6e3dc] bg-white px-6 py-3 text-sm font-semibold text-[#141519] transition hover:border-[#cfc9be] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                  >
+                    Start Learning
+                  </Link>
+                </MagneticWrap>
+              </motion.div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <HeroCornerVideo />
+            </div>
           </div>
 
-          <HeroCornerVideo />
-
-          {/* FLOATING 3-SEGMENT FINDER BAR */}
+          {/* FLOATING 3-SEGMENT FINDER BAR (Sits cleanly below the full-view hero figure) */}
           <motion.form
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.48, ease: [0.16, 1, 0.3, 1] }}
             onSubmit={handleFinderSubmit}
-            className="relative z-20 mt-12 rounded-3xl border border-[#e6e3dc] bg-white p-2 shadow-[0_18px_45px_-20px_rgba(20,21,25,0.16)] md:rounded-full dark:border-zinc-800 dark:bg-[#141418]"
+            className="relative z-20 mt-6 rounded-3xl border border-[#e6e3dc] bg-white p-2 shadow-[0_18px_45px_-20px_rgba(20,21,25,0.14)] md:rounded-full lg:mt-4 dark:border-zinc-800 dark:bg-[#141418]"
           >
             <div className="grid items-center gap-2 md:grid-cols-12">
               <div className="flex items-center gap-3 px-4 py-2.5 md:col-span-5 md:border-r md:border-[#ece9e2] dark:md:border-zinc-800">
